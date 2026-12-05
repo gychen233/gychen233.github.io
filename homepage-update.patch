@@ -1,0 +1,235 @@
+diff --git a/README.md b/README.md
+index 949ff3f..2c4ba85 100644
+--- a/README.md
++++ b/README.md
+@@ -23,6 +23,7 @@ Astro prints the local address in the terminal. Run `npm run build` to generate
+ | Blog posts | `src/content/blog/` |
+ 
+ - The sample entries illustrate the expected fields. To add a portrait or CV, put the file in `public/` and set the corresponding field in `src/data/profile.ts` to a path like `/portrait.jpg` or `/cv.pdf`.
++- The homepage displays a section and its navigation link as soon as that section has at least one real entry. When replacing a sample with your own content, remove its `sample: true` flag.
+ - Set `featured: true` on a project or publication to include it in the homepage selection. Keep dates in `'YYYY-MM-DD'` format and use descriptive filenames such as `reading-index.md` for stable page URLs.
+ - Use UTF-8 for content files. The navigation is English, and Markdown and text fields accept Chinese directly. For a Chinese-language project or post, add `lang: zh-Hans` or `lang: zh-Hant` to the frontmatter. For a passage within an English article, use `<p lang="zh-Hans">中文内容</p>` if that passage needs its own language tag. See `writing-in-two-languages.md` for examples.
+ 
+diff --git a/src/components/ExperienceList.astro b/src/components/ExperienceList.astro
+index bed8342..95b4da6 100644
+--- a/src/components/ExperienceList.astro
++++ b/src/components/ExperienceList.astro
+@@ -2,15 +2,16 @@
+ import { experience } from '../data/profile';
+ 
+ interface Props {
++  entries?: typeof experience;
+   level?: 'h2' | 'h3';
+   showDescriptions?: boolean;
+ }
+-const { level: Heading = 'h2', showDescriptions = true } = Astro.props;
++const { entries = experience.filter(({ sample }) => !sample), level: Heading = 'h2', showDescriptions = true } = Astro.props;
+ ---
+ 
+-{experience.length > 0 ? (
++{entries.length > 0 ? (
+   <ol class="entry-list">
+-    {experience.map(({ role, organization, period, description }) => (
++    {entries.map(({ role, organization, period, description }) => (
+       <li class="entry-row">
+         <Heading class="entry-title">{role}</Heading>
+         <span class="entry-meta">{period}</span>
+diff --git a/src/content.config.ts b/src/content.config.ts
+index 7aabf49..d177985 100644
+--- a/src/content.config.ts
++++ b/src/content.config.ts
+@@ -7,6 +7,7 @@ const entry = z.object({
+   description: z.string(),
+   date: z.string().date(),
+   lang: z.enum(['en', 'zh-Hans', 'zh-Hant']).default('en'),
++  sample: z.boolean().default(false),
+ });
+ 
+ export const collections = {
+diff --git a/src/content/blog/writing-in-two-languages.md b/src/content/blog/writing-in-two-languages.md
+index 50ec45a..497e031 100644
+--- a/src/content/blog/writing-in-two-languages.md
++++ b/src/content/blog/writing-in-two-languages.md
+@@ -2,6 +2,7 @@
+ title: 'A note on writing in two languages'
+ description: 'English prose with a short passage in 简体中文 and 繁體中文.'
+ date: '2025-05-08'
++sample: true
+ ---
+ 
+ I write in English most of the time. When a passage reads more naturally in Chinese, it can sit in the same article.
+diff --git a/src/content/projects/field-notes.md b/src/content/projects/field-notes.md
+index 716acea..d50239c 100644
+--- a/src/content/projects/field-notes.md
++++ b/src/content/projects/field-notes.md
+@@ -4,6 +4,7 @@ description: 'A small collection of field notes, with an overview of the project
+ date: '2025-04-16'
+ category: 'Example project'
+ featured: true
++sample: true
+ ---
+ 
+ ## The problem
+diff --git a/src/content/projects/reading-index.md b/src/content/projects/reading-index.md
+index 2dd138b..56d2a74 100644
+--- a/src/content/projects/reading-index.md
++++ b/src/content/projects/reading-index.md
+@@ -4,6 +4,7 @@ description: 'A focused project for organizing reading notes.'
+ date: '2025-03-05'
+ category: 'Example project'
+ featured: true
++sample: true
+ ---
+ 
+ ## Overview
+diff --git a/src/data/profile.ts b/src/data/profile.ts
+index 4e7cd5e..b6c4dc4 100644
+--- a/src/data/profile.ts
++++ b/src/data/profile.ts
+@@ -17,21 +17,31 @@ export const publications = [
+     year: 2025,
+     url: '',
+     featured: true,
++    sample: true,
+   },
+ ].sort((first, second) => second.year - first.year);
+ 
+ // Keep the newest experience first. Periods are free text so they can include “Present”.
+ export const experience = [
++  {
++    role: 'Undergraduate Student',
++    organization: 'Peking University',
++    period: '2025–Present',
++    description: '',
++    sample: false,
++  },
+   {
+     role: 'Example role',
+     organization: 'Organization name',
+     period: '2024–Present',
+     description: 'Use this space for one or two outcomes that show the scope of your work.',
++    sample: true,
+   },
+   {
+     role: 'Example degree or research role',
+     organization: 'Institution name',
+     period: '2020–2024',
+     description: 'Mention a relevant research topic, collaboration, or piece of work.',
++    sample: true,
+   },
+ ];
+diff --git a/src/layouts/Site.astro b/src/layouts/Site.astro
+index ab5c44e..33637e2 100644
+--- a/src/layouts/Site.astro
++++ b/src/layouts/Site.astro
+@@ -7,9 +7,11 @@ interface Props {
+   title?: string;
+   description?: string;
+   lang?: 'en' | 'zh-Hans' | 'zh-Hant';
++  navigationPaths?: readonly string[];
+ }
+ 
+-const { title, description = profile.biography, lang = 'en' } = Astro.props;
++const { title, description = profile.biography, lang = 'en', navigationPaths } = Astro.props;
++const menu = navigationPaths ? navigation.filter(({ path }) => navigationPaths.includes(path)) : navigation;
+ const documentTitle = title ? `${title} | ${profile.name}` : profile.name;
+ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+ ---
+@@ -27,16 +29,16 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
+     <a class="skip-link" href="#main-content" lang="en">Skip to content</a>
+     <header class="site-header" lang="en">
+       <div class="shell site-header-inner">
+-        <a class="brand" href={sitePath()}>{profile.name}</a>
+-        <nav aria-label="Main navigation">
++        <a class="brand" href={sitePath()}>Main Page</a>
++        {menu.length > 0 && <nav aria-label="Main navigation">
+           <ul class="navigation">
+-            {navigation.map(({ label, path }) => {
++            {menu.map(({ label, path }) => {
+               const destination = sitePath(path);
+               const current = Astro.url.pathname === destination ? 'page' : Astro.url.pathname.startsWith(destination) ? 'location' : undefined;
+               return <li><a href={destination} aria-current={current}>{label}</a></li>;
+             })}
+           </ul>
+-        </nav>
++        </nav>}
+       </div>
+     </header>
+     <main id="main-content" class="shell" tabindex="-1">
+diff --git a/src/pages/index.astro b/src/pages/index.astro
+index 6f41918..c508fe7 100644
+--- a/src/pages/index.astro
++++ b/src/pages/index.astro
+@@ -4,13 +4,24 @@ import EntryList from '../components/EntryList.astro';
+ import ExperienceList from '../components/ExperienceList.astro';
+ import PublicationList from '../components/PublicationList.astro';
+ import Site from '../layouts/Site.astro';
+-import { profile, publications } from '../data/profile';
++import { experience, profile, publications } from '../data/profile';
+ import { newestFirst, sitePath } from '../lib/site';
+ 
+ const [projects, posts] = await Promise.all([getCollection('projects'), getCollection('blog')]);
+-const featuredProjects = newestFirst(projects.filter(({ data }) => data.featured)).slice(0, 3);
+-const featuredPublications = publications.filter(({ featured }) => featured).slice(0, 3);
+-const latestPosts = newestFirst(posts).slice(0, 3);
++const realProjects = newestFirst(projects.filter(({ data }) => !data.sample));
++const realPublications = publications.filter(({ sample }) => !sample);
++const realExperience = experience.filter(({ sample }) => !sample);
++const latestPosts = newestFirst(posts.filter(({ data }) => !data.sample)).slice(0, 3);
++const featuredProjects = realProjects.filter(({ data }) => data.featured);
++const featuredPublications = realPublications.filter(({ featured }) => featured);
++const homepageProjects = (featuredProjects.length ? featuredProjects : realProjects).slice(0, 3);
++const homepagePublications = (featuredPublications.length ? featuredPublications : realPublications).slice(0, 3);
++const navigationPaths = [
++  { path: '/projects/', entries: homepageProjects },
++  { path: '/publications/', entries: homepagePublications },
++  { path: '/experience/', entries: realExperience },
++  { path: '/blog/', entries: latestPosts },
++].filter(({ entries }) => entries.length > 0).map(({ path }) => path);
+ const academicLinks = [
+   { label: 'Google Scholar', href: profile.scholar },
+   { label: 'CV', href: profile.cv },
+@@ -19,7 +30,7 @@ const academicLinks = [
+ const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : path;
+ ---
+ 
+-<Site>
++<Site navigationPaths={navigationPaths}>
+   <section class="home-intro" aria-labelledby="intro-title">
+     <div class="home-profile">
+       {profile.portrait
+@@ -40,23 +51,23 @@ const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : pat
+     </div>
+   </section>
+ 
+-  <section class="overview-section" id="work" aria-labelledby="work-title">
++  {homepageProjects.length > 0 && <section class="overview-section" id="work" aria-labelledby="work-title">
+     <h2 id="work-title"><a href={sitePath('/projects/')}>Work</a></h2>
+-    <EntryList entries={featuredProjects} empty="Selected projects will appear here." level="h3" />
+-  </section>
++    <EntryList entries={homepageProjects} empty="Selected projects will appear here." level="h3" />
++  </section>}
+ 
+-  <section class="overview-section" id="publications" aria-labelledby="publication-title">
++  {homepagePublications.length > 0 && <section class="overview-section" id="publications" aria-labelledby="publication-title">
+     <h2 id="publication-title"><a href={sitePath('/publications/')}>Publications</a></h2>
+-    <PublicationList entries={featuredPublications} level="h3" />
+-  </section>
++    <PublicationList entries={homepagePublications} level="h3" />
++  </section>}
+ 
+-  <section class="overview-section" id="experience" aria-labelledby="experience-title">
++  {realExperience.length > 0 && <section class="overview-section" id="experience" aria-labelledby="experience-title">
+     <h2 id="experience-title"><a href={sitePath('/experience/')}>Experience</a></h2>
+-    <ExperienceList level="h3" showDescriptions={false} />
+-  </section>
++    <ExperienceList entries={realExperience} level="h3" showDescriptions={false} />
++  </section>}
+ 
+-  <section class="overview-section" id="blog" aria-labelledby="blog-title">
++  {latestPosts.length > 0 && <section class="overview-section" id="blog" aria-labelledby="blog-title">
+     <h2 id="blog-title"><a href={sitePath('/blog/')}>Blog</a></h2>
+     <EntryList entries={latestPosts} empty="Blog posts will appear here." level="h3" />
+-  </section>
++  </section>}
+ </Site>
