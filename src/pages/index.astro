@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
+import AwardList from '../components/AwardList.astro';
 import EntryList from '../components/EntryList.astro';
 import ExperienceList from '../components/ExperienceList.astro';
 import PublicationList from '../components/PublicationList.astro';
 import Site from '../layouts/Site.astro';
-import { experience, profile, publications } from '../data/profile';
+import { awards, experience, profile, publications } from '../data/profile';
 import { newestFirst, sitePath } from '../lib/site';
 
 const [projects, posts] = await Promise.all([getCollection('projects'), getCollection('blog')]);
@@ -63,6 +64,11 @@ const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : pat
   {realExperience.length > 0 && <section class="overview-section" id="experience" aria-labelledby="experience-title">
     <h2 id="experience-title"><a href={sitePath('/experience/')}>Experience</a></h2>
     <ExperienceList entries={realExperience} level="h3" showDescriptions={false} />
+  </section>}
+
+  {awards.length > 0 && <section class="overview-section" id="awards" aria-labelledby="awards-title">
+    <h2 id="awards-title"><a href={sitePath('/awards/')}>Awards</a></h2>
+    <AwardList level="h3" />
   </section>}
 
   {latestPosts.length > 0 && <section class="overview-section" id="blog" aria-labelledby="blog-title">
