@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { dateLabel, sitePath } from '../lib/site';
+
+interface Props {
+  entries: (CollectionEntry<'projects'> | CollectionEntry<'blog'>)[];
+  empty: string;
+  level?: 'h2' | 'h3';
+}
+
+const { entries, empty, level: Heading = 'h2' } = Astro.props;
+---
+
+{entries.length > 0 ? (
+  <ul class="entry-list">
+    {entries.map(({ collection, id, data }) => (
+      <li class="entry-row">
+        <Heading class="entry-title" lang={data.lang}><a href={sitePath(`/${collection}/${id}/`)}>{data.title}</a></Heading>
+        <time class="entry-meta" datetime={data.date}>{dateLabel(data.date, false)}</time>
+        <p class="entry-description" lang={data.lang}>{data.description}</p>
+      </li>
+    ))}
+  </ul>
+) : <p class="muted">{empty}</p>}

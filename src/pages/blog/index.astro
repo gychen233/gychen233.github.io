@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import EntryList from '../../components/EntryList.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import Site from '../../layouts/Site.astro';
+import { newestFirst } from '../../lib/site';
+
+const posts = newestFirst(await getCollection('blog'));
+---
+
+<Site title="Blog" description="Notes on what I’m learning and working on.">
+  <PageHeading title="Blog" description="Notes on what I’m learning and working on." />
+  <EntryList entries={posts} empty="Blog posts will appear here." />
+</Site>

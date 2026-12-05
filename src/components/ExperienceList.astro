@@ -1,0 +1,22 @@
+---
+import { experience } from '../data/profile';
+
+interface Props {
+  level?: 'h2' | 'h3';
+  showDescriptions?: boolean;
+}
+const { level: Heading = 'h2', showDescriptions = true } = Astro.props;
+---
+
+{experience.length > 0 ? (
+  <ol class="entry-list">
+    {experience.map(({ role, organization, period, description }) => (
+      <li class="entry-row">
+        <Heading class="entry-title">{role}</Heading>
+        <span class="entry-meta">{period}</span>
+        <p class="entry-description">{organization}</p>
+        {showDescriptions && description && <p class="entry-description">{description}</p>}
+      </li>
+    ))}
+  </ol>
+) : <p class="muted">Experience will appear here.</p>}

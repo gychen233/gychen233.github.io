@@ -1,0 +1,22 @@
+---
+import { publications } from '../data/profile';
+
+interface Props {
+  entries: typeof publications;
+  level?: 'h2' | 'h3';
+}
+
+const { entries, level: Heading = 'h2' } = Astro.props;
+---
+
+{entries.length > 0 ? (
+  <ul class="entry-list">
+    {entries.map(({ title, authors, venue, year, url }) => (
+      <li class="entry-row">
+        <Heading class="entry-title">{url ? <a href={url}>{title}</a> : title}</Heading>
+        <time class="entry-meta" datetime={String(year)}>{year}</time>
+        <p class="entry-description">{authors} · {venue}</p>
+      </li>
+    ))}
+  </ul>
+) : <p class="muted">Publications will appear here.</p>}

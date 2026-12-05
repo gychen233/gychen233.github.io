@@ -1,0 +1,11 @@
+---
+import PageHeading from '../components/PageHeading.astro';
+import PublicationList from '../components/PublicationList.astro';
+import { publications } from '../data/profile';
+import Site from '../layouts/Site.astro';
+---
+
+<Site title="Publications" description="Published work, listed by year.">
+  <PageHeading title="Publications" description="Published work, listed by year." />
+  <PublicationList entries={publications} />
+</Site>

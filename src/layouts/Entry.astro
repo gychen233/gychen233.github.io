@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Site from './Site.astro';
+import { dateLabel, sitePath } from '../lib/site';
+
+interface Props {
+  entry: CollectionEntry<'projects'> | CollectionEntry<'blog'>;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const backLabel = entry.collection === 'projects' ? 'All projects' : 'All posts';
+---
+
+<Site title={data.title} description={data.description} lang={data.lang}>
+  <article class="article">
+    <a class="back-link" href={sitePath(`/${entry.collection}/`)} lang="en">{backLabel}</a>
+    <header class="article-header">
+      <div class="entry-meta" lang="en"><time datetime={data.date}>{dateLabel(data.date)}</time></div>
+      <h1>{data.title}</h1>
+      <p>{data.description}</p>
+    </header>
+    <div class="prose"><slot /></div>
+  </article>
+</Site>

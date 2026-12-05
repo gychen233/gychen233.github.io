@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import EntryList from '../components/EntryList.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import PublicationList from '../components/PublicationList.astro';
+import Site from '../layouts/Site.astro';
+import { profile, publications } from '../data/profile';
+import { newestFirst, sitePath } from '../lib/site';
+
+const [projects, posts] = await Promise.all([getCollection('projects'), getCollection('blog')]);
+const featuredProjects = newestFirst(projects.filter(({ data }) => data.featured)).slice(0, 3);
+const featuredPublications = publications.filter(({ featured }) => featured).slice(0, 3);
+const latestPosts = newestFirst(posts).slice(0, 3);
+const academicLinks = [
+  { label: 'Google Scholar', href: profile.scholar },
+  { label: 'CV', href: profile.cv },
+  { label: 'GitHub', href: profile.github },
+];
+const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : path;
+---
+
+<Site>
+  <section class="home-intro" aria-labelledby="intro-title">
+    <div class="home-profile">
+      {profile.portrait
+        ? <img class="home-portrait" src={localAsset(profile.portrait)} alt={`Portrait of ${profile.name}`} />
+        : <div class="home-portrait" role="img" aria-label="Portrait placeholder">Portrait</div>}
+      <div>
+        <h1 id="intro-title">{profile.name}</h1>
+        <p class="home-email">Email: {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : '[your academic email]'}</p>
+        <ul class="home-academic-links" aria-label="Academic profiles and CV">
+          {academicLinks.map(({ label, href }) => <li>{href ? <a href={localAsset(href)}>{label}</a> : label}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="home-bio">
+      <p>{profile.biography}</p>
+      <h2>Research</h2>
+      <p>{profile.research}</p>
+    </div>
+  </section>
+
+  <section class="overview-section" id="work" aria-labelledby="work-title">
+    <h2 id="work-title"><a href={sitePath('/projects/')}>Work</a></h2>
+    <EntryList entries={featuredProjects} empty="Selected projects will appear here." level="h3" />
+  </section>
+
+  <section class="overview-section" id="publications" aria-labelledby="publication-title">
+    <h2 id="publication-title"><a href={sitePath('/publications/')}>Publications</a></h2>
+    <PublicationList entries={featuredPublications} level="h3" />
+  </section>
+
+  <section class="overview-section" id="experience" aria-labelledby="experience-title">
+    <h2 id="experience-title"><a href={sitePath('/experience/')}>Experience</a></h2>
+    <ExperienceList level="h3" showDescriptions={false} />
+  </section>
+
+  <section class="overview-section" id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title"><a href={sitePath('/blog/')}>Blog</a></h2>
+    <EntryList entries={latestPosts} empty="Blog posts will appear here." level="h3" />
+  </section>
+</Site>

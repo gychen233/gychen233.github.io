@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import EntryList from '../../components/EntryList.astro';
+import PageHeading from '../../components/PageHeading.astro';
+import Site from '../../layouts/Site.astro';
+import { newestFirst } from '../../lib/site';
+
+const projects = newestFirst(await getCollection('projects'));
+---
+
+<Site title="Work" description="Projects, experiments, and other things I’ve made.">
+  <PageHeading title="Work" description="Projects, experiments, and other things I’ve made." />
+  <EntryList entries={projects} empty="Projects will appear here." />
+</Site>
