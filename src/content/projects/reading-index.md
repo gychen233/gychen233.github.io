@@ -4,6 +4,7 @@ description: 'A focused project for organizing reading notes.'
 date: '2025-03-05'
 category: 'Example project'
 featured: true
+sample: true
 ---
 
 ## Overview

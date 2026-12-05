@@ -4,6 +4,7 @@ description: 'A small collection of field notes, with an overview of the project
 date: '2025-04-16'
 category: 'Example project'
 featured: true
+sample: true
 ---
 
 ## The problem
