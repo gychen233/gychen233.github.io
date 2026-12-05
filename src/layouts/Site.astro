@@ -12,7 +12,6 @@ interface Props {
 const { title, description = profile.biography, lang = 'en' } = Astro.props;
 const documentTitle = title ? `${title} | ${profile.name}` : profile.name;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const isHome = Astro.url.pathname === sitePath();
 ---
 
 <!doctype html>
@@ -31,10 +30,10 @@ const isHome = Astro.url.pathname === sitePath();
         <a class="brand" href={sitePath()}>{profile.name}</a>
         <nav aria-label="Main navigation">
           <ul class="navigation">
-            {navigation.map(({ label, path, section }) => {
+            {navigation.map(({ label, path }) => {
               const destination = sitePath(path);
               const current = Astro.url.pathname === destination ? 'page' : Astro.url.pathname.startsWith(destination) ? 'location' : undefined;
-              return <li><a href={isHome ? `#${section}` : destination} aria-current={current}>{label}</a></li>;
+              return <li><a href={destination} aria-current={current}>{label}</a></li>;
             })}
           </ul>
         </nav>
