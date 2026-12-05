@@ -7,9 +7,11 @@ interface Props {
   title?: string;
   description?: string;
   lang?: 'en' | 'zh-Hans' | 'zh-Hant';
+  navigationPaths?: readonly string[];
 }
 
-const { title, description = profile.biography, lang = 'en' } = Astro.props;
+const { title, description = profile.biography, lang = 'en', navigationPaths } = Astro.props;
+const menu = navigationPaths ? navigation.filter(({ path }) => navigationPaths.includes(path)) : navigation;
 const documentTitle = title ? `${title} | ${profile.name}` : profile.name;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
@@ -27,16 +29,16 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <a class="skip-link" href="#main-content" lang="en">Skip to content</a>
     <header class="site-header" lang="en">
       <div class="shell site-header-inner">
-        <a class="brand" href={sitePath()}>{profile.name}</a>
-        <nav aria-label="Main navigation">
+        <a class="brand" href={sitePath()}>Main Page</a>
+        {menu.length > 0 && <nav aria-label="Main navigation">
           <ul class="navigation">
-            {navigation.map(({ label, path }) => {
+            {menu.map(({ label, path }) => {
               const destination = sitePath(path);
               const current = Astro.url.pathname === destination ? 'page' : Astro.url.pathname.startsWith(destination) ? 'location' : undefined;
               return <li><a href={destination} aria-current={current}>{label}</a></li>;
             })}
           </ul>
-        </nav>
+        </nav>}
       </div>
     </header>
     <main id="main-content" class="shell" tabindex="-1">
