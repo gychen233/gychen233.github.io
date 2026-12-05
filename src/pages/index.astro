@@ -16,12 +16,6 @@ const featuredProjects = realProjects.filter(({ data }) => data.featured);
 const featuredPublications = realPublications.filter(({ featured }) => featured);
 const homepageProjects = (featuredProjects.length ? featuredProjects : realProjects).slice(0, 3);
 const homepagePublications = (featuredPublications.length ? featuredPublications : realPublications).slice(0, 3);
-const navigationPaths = [
-  { path: '/projects/', entries: homepageProjects },
-  { path: '/publications/', entries: homepagePublications },
-  { path: '/experience/', entries: realExperience },
-  { path: '/blog/', entries: latestPosts },
-].filter(({ entries }) => entries.length > 0).map(({ path }) => path);
 const academicLinks = [
   { label: 'Google Scholar', href: profile.scholar },
   { label: 'CV', href: profile.cv },
@@ -30,7 +24,7 @@ const academicLinks = [
 const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : path;
 ---
 
-<Site navigationPaths={navigationPaths}>
+<Site>
   <section class="home-intro" aria-labelledby="intro-title">
     <div class="home-profile">
       {profile.portrait
