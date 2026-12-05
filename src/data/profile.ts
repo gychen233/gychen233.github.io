@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Guoyi Chen',
-  biography: 'I am an undergraduate student at Peking University.',
+  biography: 'I am an undergraduate student at Peking University. I study embodied AI under the guidance of Professor Hao Dong.',
   research: '',
   portrait: '',
   email: 'chenguoyi233@gmail.com',
