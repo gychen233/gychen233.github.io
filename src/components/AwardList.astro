@@ -1,0 +1,21 @@
+---
+import { awards } from '../data/profile';
+
+interface Props {
+  level?: 'h2' | 'h3';
+}
+
+const { level: Heading = 'h2' } = Astro.props;
+---
+
+{awards.length > 0 ? (
+  <ul class="entry-list">
+    {awards.map(({ title, issuer, year, url }) => (
+      <li class="entry-row">
+        <Heading class="entry-title">{url ? <a href={url}>{title}</a> : title}</Heading>
+        {year !== undefined && <time class="entry-meta" datetime={String(year)}>{year}</time>}
+        {issuer && <p class="entry-description">{issuer}</p>}
+      </li>
+    ))}
+  </ul>
+) : <p class="muted">Awards will appear here.</p>}
