@@ -45,3 +45,13 @@ export const experience = [
     sample: true,
   },
 ];
+
+interface Award {
+  title: string;
+  year?: number;
+  issuer?: string;
+  url?: string;
+}
+
+// List awards from newest to oldest.
+export const awards: Award[] = [];
