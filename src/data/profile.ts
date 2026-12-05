@@ -1,12 +1,12 @@
 export const profile = {
-  name: 'Your Name',
+  name: 'Guoyi Chen',
   biography: 'I am a [position] in [department or lab] at [institution]. I previously [brief academic background].',
   research: 'I work on [research area]. My current research focuses on [specific question or problem].',
   portrait: '',
-  email: '',
+  email: 'chenguoyi233@gmail.com',
   scholar: '',
   cv: '',
-  github: '',
+  github: 'https://github.com/gychen233',
 };
 
 export const publications = [
