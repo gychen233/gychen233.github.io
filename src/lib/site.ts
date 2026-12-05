@@ -1,8 +1,8 @@
 export const navigation = [
-  { label: 'Work', path: '/projects/', section: 'work' },
-  { label: 'Publications', path: '/publications/', section: 'publications' },
-  { label: 'Experience', path: '/experience/', section: 'experience' },
-  { label: 'Blog', path: '/blog/', section: 'blog' },
+  { label: 'Work', path: '/projects/' },
+  { label: 'Publications', path: '/publications/' },
+  { label: 'Experience', path: '/experience/' },
+  { label: 'Blog', path: '/blog/' },
 ];
 
 export function sitePath(path = '/') {
