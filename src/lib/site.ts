@@ -2,6 +2,7 @@ export const navigation = [
   { label: 'Work', path: '/projects/' },
   { label: 'Publications', path: '/publications/' },
   { label: 'Experience', path: '/experience/' },
+  { label: 'Awards', path: '/awards/' },
   { label: 'Blog', path: '/blog/' },
 ];
 
