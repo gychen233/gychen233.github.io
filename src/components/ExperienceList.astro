@@ -2,15 +2,16 @@
 import { experience } from '../data/profile';
 
 interface Props {
+  entries?: typeof experience;
   level?: 'h2' | 'h3';
   showDescriptions?: boolean;
 }
-const { level: Heading = 'h2', showDescriptions = true } = Astro.props;
+const { entries = experience.filter(({ sample }) => !sample), level: Heading = 'h2', showDescriptions = true } = Astro.props;
 ---
 
-{experience.length > 0 ? (
+{entries.length > 0 ? (
   <ol class="entry-list">
-    {experience.map(({ role, organization, period, description }) => (
+    {entries.map(({ role, organization, period, description }) => (
       <li class="entry-row">
         <Heading class="entry-title">{role}</Heading>
         <span class="entry-meta">{period}</span>
