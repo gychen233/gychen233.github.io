@@ -7,6 +7,7 @@ const entry = z.object({
   description: z.string(),
   date: z.string().date(),
   lang: z.enum(['en', 'zh-Hans', 'zh-Hant']).default('en'),
+  sample: z.boolean().default(false),
 });
 
 export const collections = {
