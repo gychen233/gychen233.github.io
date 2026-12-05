@@ -58,11 +58,11 @@ export const awards: Award[] = [
   {
     title: 'Gold Medal, ICPC Asia Chengdu Regional Contest',
     year: 2026,
-    url: 'https://board.xcpcio.com/icpc/51st/chengdu',
+    url: 'https://icpc.global/regionals/finder/Chengdu-2027/standings',
   },
   {
     title: 'Gold Medal, ICPC Asia Xi’an Regional Contest',
     year: 2025,
-    url: 'https://board.xcpcio.com/icpc/50th/xian',
+    url: 'https://icpc.pku.edu.cn/docs/2026-09/e276859a1bcc434b953e2e2d8ae12231.pdf',
   },
 ];
