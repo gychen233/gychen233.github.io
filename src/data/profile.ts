@@ -17,21 +17,31 @@ export const publications = [
     year: 2025,
     url: '',
     featured: true,
+    sample: true,
   },
 ].sort((first, second) => second.year - first.year);
 
 // Keep the newest experience first. Periods are free text so they can include “Present”.
 export const experience = [
   {
+    role: 'Undergraduate Student',
+    organization: 'Peking University',
+    period: '2025–Present',
+    description: '',
+    sample: false,
+  },
+  {
     role: 'Example role',
     organization: 'Organization name',
     period: '2024–Present',
     description: 'Use this space for one or two outcomes that show the scope of your work.',
+    sample: true,
   },
   {
     role: 'Example degree or research role',
     organization: 'Institution name',
     period: '2020–2024',
     description: 'Mention a relevant research topic, collaboration, or piece of work.',
+    sample: true,
   },
 ];
