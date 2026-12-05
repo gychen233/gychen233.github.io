@@ -54,4 +54,15 @@ interface Award {
 }
 
 // List awards from newest to oldest.
-export const awards: Award[] = [];
+export const awards: Award[] = [
+  {
+    title: 'Gold Medal, ICPC Asia Chengdu Regional Contest',
+    year: 2026,
+    url: 'https://icpc.global/regionals/finder/Chengdu-2027/standings',
+  },
+  {
+    title: 'Gold Medal, ICPC Asia Xi’an Regional Contest',
+    year: 2025,
+    url: 'https://board.xcpcio.com/icpc/50th/xian',
+  },
+];
