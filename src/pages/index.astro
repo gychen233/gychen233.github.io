@@ -31,20 +31,22 @@ const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : pat
       {profile.portrait
         ? <img class="home-portrait" src={localAsset(profile.portrait)} alt={`Portrait of ${profile.name}`} />
         : <div class="home-portrait" role="img" aria-label="Portrait placeholder">Portrait</div>}
-      <div>
+      <div class="home-profile-details">
         <h1 id="intro-title">{profile.name}</h1>
-        <p class="home-email">Email: {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : '[your academic email]'}</p>
-        {academicLinks.length > 0 && <ul class="home-academic-links" aria-label="Profile links">
-          {academicLinks.map(({ label, href }) => <li><a href={localAsset(href)}>{label}</a></li>)}
-        </ul>}
+        <div class="home-bio">
+          <p>{profile.biography}</p>
+          {research && <>
+            <h2>Research</h2>
+            <p>{research}</p>
+          </>}
+        </div>
+        <div class="home-contact">
+          <p class="home-email">Email: {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : '[your academic email]'}</p>
+          {academicLinks.length > 0 && <ul class="home-academic-links" aria-label="Profile links">
+            {academicLinks.map(({ label, href }) => <li><a href={localAsset(href)}>{label}</a></li>)}
+          </ul>}
+        </div>
       </div>
-    </div>
-    <div class="home-bio">
-      <p>{profile.biography}</p>
-      {research && <>
-        <h2>Research</h2>
-        <p>{research}</p>
-      </>}
     </div>
   </section>
 
