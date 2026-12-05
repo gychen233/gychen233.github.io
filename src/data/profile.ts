@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Guoyi Chen',
-  biography: 'I am a [position] in [department or lab] at [institution]. I previously [brief academic background].',
-  research: 'I work on [research area]. My current research focuses on [specific question or problem].',
+  biography: 'I am an undergraduate student at Peking University.',
+  research: '',
   portrait: '',
   email: 'chenguoyi233@gmail.com',
   scholar: '',
