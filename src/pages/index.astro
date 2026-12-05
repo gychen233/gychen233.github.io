@@ -20,7 +20,8 @@ const academicLinks = [
   { label: 'Google Scholar', href: profile.scholar },
   { label: 'CV', href: profile.cv },
   { label: 'GitHub', href: profile.github },
-];
+].filter(({ href }) => href.trim().length > 0);
+const research = profile.research.trim();
 const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : path;
 ---
 
@@ -33,15 +34,17 @@ const localAsset = (path: string) => path.startsWith('/') ? sitePath(path) : pat
       <div>
         <h1 id="intro-title">{profile.name}</h1>
         <p class="home-email">Email: {profile.email ? <a href={`mailto:${profile.email}`}>{profile.email}</a> : '[your academic email]'}</p>
-        <ul class="home-academic-links" aria-label="Academic profiles and CV">
-          {academicLinks.map(({ label, href }) => <li>{href ? <a href={localAsset(href)}>{label}</a> : label}</li>)}
-        </ul>
+        {academicLinks.length > 0 && <ul class="home-academic-links" aria-label="Profile links">
+          {academicLinks.map(({ label, href }) => <li><a href={localAsset(href)}>{label}</a></li>)}
+        </ul>}
       </div>
     </div>
     <div class="home-bio">
       <p>{profile.biography}</p>
-      <h2>Research</h2>
-      <p>{profile.research}</p>
+      {research && <>
+        <h2>Research</h2>
+        <p>{research}</p>
+      </>}
     </div>
   </section>
 
